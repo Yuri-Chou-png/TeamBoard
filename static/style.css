@@ -1,0 +1,329 @@
+/* E: TeamBoard 看板样式（仅使用公共选择器，不修改 HTML/JS） */
+
+:root {
+  --color-bg: #f3f5f9;
+  --color-surface: #ffffff;
+  --color-text: #1f2937;
+  --color-muted: #6b7280;
+  --color-border: #e2e8f0;
+  --color-primary: #2563eb;
+  --color-primary-dark: #1d4ed8;
+  --color-danger: #dc2626;
+  --color-danger-dark: #b91c1c;
+  --radius: 12px;
+  --shadow: 0 1px 2px rgba(15, 23, 42, 0.06),
+    0 8px 24px rgba(15, 23, 42, 0.06);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 32px 24px 64px;
+  min-height: 100vh;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui,
+    -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+h1 {
+  margin: 0 auto 24px;
+  max-width: 1120px;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+h1::after {
+  content: "团队任务看板";
+  display: block;
+  margin-top: 4px;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--color-muted);
+  letter-spacing: normal;
+}
+
+/* 新建任务表单 */
+#task-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 20px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+#task-form label {
+  flex: 1 1 100%;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-muted);
+}
+
+#task-title {
+  flex: 1 1 320px;
+  min-width: 0;
+  padding: 10px 14px;
+  font: inherit;
+  color: var(--color-text);
+  background: #fff;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+#task-title:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
+}
+
+#task-form button[type="submit"] {
+  flex: 0 0 auto;
+  padding: 10px 22px;
+  font: inherit;
+  font-weight: 600;
+  color: #fff;
+  background: var(--color-primary);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.05s ease;
+}
+
+#task-form button[type="submit"]:hover {
+  background: var(--color-primary-dark);
+}
+
+#task-form button[type="submit"]:active {
+  transform: translateY(1px);
+}
+
+#task-form button[type="submit"]:disabled {
+  background: #93c5fd;
+  cursor: progress;
+}
+
+/* 公共消息区域 */
+#message {
+  max-width: 1120px;
+  min-height: 1.6em;
+  margin: 12px auto 0;
+  padding: 0 4px;
+  font-size: 14px;
+  color: #334155;
+}
+
+#message:not(:empty) {
+  padding: 10px 14px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 8px;
+}
+
+/* 三列看板 */
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  max-width: 1120px;
+  margin: 24px auto 0;
+}
+
+.board section {
+  display: flex;
+  flex-direction: column;
+  min-height: 320px;
+  padding: 16px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.board section h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 14px;
+  padding-bottom: 12px;
+  font-size: 16px;
+  font-weight: 700;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.board section h2::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #94a3b8;
+}
+
+.board section:nth-child(1) h2::before {
+  background: #f59e0b;
+}
+
+.board section:nth-child(2) h2::before {
+  background: #3b82f6;
+}
+
+.board section:nth-child(3) h2::before {
+  background: #10b981;
+}
+
+/* 任务列容器 */
+#todo,
+#doing,
+#done {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1 1 auto;
+}
+
+/* 空状态 */
+.empty-state {
+  margin: 0;
+  padding: 28px 12px;
+  text-align: center;
+  font-size: 14px;
+  color: #94a3b8;
+  background: #f8fafc;
+  border: 1px dashed #cbd5e1;
+  border-radius: 10px;
+}
+
+/* 任务卡 */
+.task-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  background: #fbfdff;
+  border: 1px solid var(--color-border);
+  border-left: 4px solid #cbd5e1;
+  border-radius: 10px;
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.task-card:hover {
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.1);
+  transform: translateY(-1px);
+}
+
+#todo .task-card {
+  border-left-color: #f59e0b;
+}
+
+#doing .task-card {
+  border-left-color: #3b82f6;
+}
+
+#done .task-card {
+  border-left-color: #10b981;
+}
+
+.task-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.task-status {
+  width: 100%;
+  padding: 7px 10px;
+  font: inherit;
+  font-size: 14px;
+  color: var(--color-text);
+  background: #fff;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.task-status:focus-visible {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
+}
+
+.task-status:disabled {
+  cursor: progress;
+  opacity: 0.65;
+}
+
+.task-delete {
+  align-self: flex-end;
+  padding: 6px 14px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-danger);
+  background: #fff;
+  border: 1px solid #fecaca;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.task-delete:hover {
+  color: #fff;
+  background: var(--color-danger);
+  border-color: var(--color-danger);
+}
+
+.task-delete:active {
+  background: var(--color-danger-dark);
+  border-color: var(--color-danger-dark);
+}
+
+.task-delete:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+/* 键盘焦点可见性 */
+#task-form button:focus-visible,
+.task-delete:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* 响应式：窄屏改为单列 */
+@media (max-width: 900px) {
+  body {
+    padding: 24px 16px 48px;
+  }
+
+  .board {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .board section {
+    min-height: 200px;
+  }
+
+  h1 {
+    font-size: 24px;
+  }
+}
